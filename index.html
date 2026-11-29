@@ -627,10 +627,10 @@
         </form>
     </main>
   <script>
-        document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+        document.getElementById('ComplaintForm').addEventListener('submit', async function(e) {
             e.preventDefault();
  
-            const fileInput = document.getElementById('Upload').files[0];
+            const fileInput = document.getElementById('UploadedFile').files[0];
             const reader = new FileReader();
  
             reader.onload = async function() {
