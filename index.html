@@ -797,68 +797,7 @@
             }
         }
 
-
-        //handle dataverse connection when submitting
-      /*  async function submitCustomForm(event) {
-            event.preventDefault(); // Prevent standard form submission
-
-            // 1. Gather values from your custom fields
-            const data = {
-                "cr1b8_compoundnumber": document.getElementById('cmp_number').value // Replace with your schema logical names
-                //"cra3a_email": document.getElementById('FieldEmail').value
-            };
-
-            try {
-                // 2. Send POST request to Power Pages Web API
-                const response = await fetch("/_api/cr1b8_tenentsrequestdata", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                if (response.ok) {
-                    document.getElementById('submissionMSG').innerText = "Data successfully saved to Dataverse!";
-                    // Clear form or redirect
-                } else {
-                    const errorData = await response.json();
-                    console.error("Error details:", errorData);
-                    document.getElementById('submissionMSG').innerText = "Submission failed. Please try again.";
-                }
-            } catch (error) {
-                console.error("Network error:", error);
-                document.getElementById('submissionMSG').innerText = "A network error occurred.";
-            }
-        }
-
-
-async function submitCustomForm(event) {
-  event.preventDefault();
- 
-  const data = {
-    "cr1b8_compoundnumber": document.getElementById('cmp_number').value
-  };
- 
-  // Use Power Pages built-in shell ajax helper which automatically injects the security token
-  shell.ajaxSafePost({
-    type: "POST",
-    url: "/_api/cr1b8_tenentsrequestdata",
-    contentType: "application/json",
-    data: JSON.stringify(data),
-    success: function () {
-      document.getElementById('submissionMSG').innerText = "Data successfully saved to Dataverse!";
-      document.getElementById('ComplaintForm').reset(); // Clear the form
-    },
-    error: function (xhr) {
-      console.error("Error details:", xhr);
-      document.getElementById('submissionMSG').innerText = "Submission failed: " + (xhr.responseJSON?.error?.message || "Please try again.");
-    }
-  });
-}*/
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-async function submitCustomForm(event) {
+/*async function submitCustomForm(event) {
   event.preventDefault();
  
   const data = {
@@ -899,6 +838,6 @@ async function submitCustomForm(event) {
     console.error("Network error:", error);
     document.getElementById('submissionMSG').innerText = "A network error occurred.";
   }
-}
+}*/
     </script>
 </body>
