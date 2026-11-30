@@ -636,11 +636,56 @@
             reader.onload = async function() {
                 const base64String = reader.result.split(',')[1]; // فصل رأس الـ Data URL
  
-                const payload = {
-                    userName: document.getElementById('fullname').value,
-                    imageBase64: base64String,
-                    imageName: fileInput.name
-                };
+                const selectedComplaintType = document.querySelector('input[name="complaintType"]:checked')?.value || '';
+ 
+// Map complaint types to their corresponding radio group names
+const subCategoryGroupMap = {
+  'Electrical': 'Electrical_Categories',
+  'Plumbing': 'Plumbing_Categories',
+  'Civil': 'Civil_Categories',
+  'Air Conditioning': 'AirConditioning_Categories',
+  'Mechanical': 'Mechanical_Categories',
+  'Irrigation and Landscaping': 'IrrigationAndLandscaping_Categories',
+  'Contractor': 'Contractor_Categories',
+  'Electrical Appliances': 'ElectricalAppliances_Categories'
+};
+ 
+const activeSubGroup = subCategoryGroupMap[selectedComplaintType];
+const selectedSubCategory = activeSubGroup
+  ? (document.querySelector(`input[name="${activeSubGroup}"]:checked`)?.value || '')
+  : '';
+ 
+// Read the visible OtherCategory text input if one is shown
+const otherSubInput = activeSubGroup
+  ? document.querySelector(`#${activeSubGroup.replace('_Categories', '_Categories_Div')} input[name="OtherCategory"]`)
+  : null;
+ 
+const otherSubCategoryValue = (otherSubInput && otherSubInput.offsetParent !== null)
+  ? otherSubInput.value
+  : '';
+ 
+const mainOtherInput = document.querySelector('#ComplaintForm > .form-card #OtherCategory');
+const otherComplaintTypeValue = (mainOtherInput && mainOtherInput.offsetParent !== null)
+  ? mainOtherInput.value
+  : '';
+ 
+const payload = {
+  compound: document.getElementById('cmp_number').value,
+  compound1Apartments: document.getElementById('Compound_1_Apartments').value,
+  compound2Villas: document.getElementById('Compound_2_Villas').value,
+  compound3Apartments: document.getElementById('Compound_3_Apartments').value,
+  compound4Villas: document.getElementById('Compound_4_Villas').value,
+  userName: document.getElementById('fullname').value,
+  requesterEmail: document.getElementById('Requester_Email').value,
+  requesterMobileNumber: document.getElementById('Requester_Mobile_Number').value,
+  complaintType: selectedComplaintType,
+  otherComplaintType: otherComplaintTypeValue,
+  subCategory: selectedSubCategory,
+  otherSubCategory: otherSubCategoryValue,
+  description: document.querySelector('textarea[name="Description"]').value,
+  imageBase64: base64String,
+  imageName: fileInput.name
+};
  
                 // استبدلي الرابط أدناه برابط الـ HTTP POST من Power Automate
                 const response = await fetch('https://defaulte567224693434e81af8b6cca8c435c.cf.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/552c900d81c24116b98005c8caa97868/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Bmm1D3_TK1XjDNMfSv8_SCQcnRIwknEEnde-1h9hsUE', {
